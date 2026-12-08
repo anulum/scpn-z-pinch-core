@@ -12,6 +12,13 @@ SCPN Z-Pinch Core — CHANGELOG
 
 ## [Unreleased]
 
+### Changed
+
+- The metadata of `docs/assets/repo_header.png` is the house set (title,
+  author, description, copyright and licence, and a comment naming the
+  collection and the repository) instead of the tool and provenance text it
+  carried; the pixel data and every other chunk are unchanged.
+
 ### Added
 
 - The Zenodo archive of release 0.1.0 in the README and the citation file:
