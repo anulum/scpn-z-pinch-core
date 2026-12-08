@@ -14,6 +14,12 @@ SCPN Z-Pinch Core — CHANGELOG
 
 ### Changed
 
+- The generated header figures (`docs/assets/repo_header_*.png`) carry the
+  house metadata set (title, author, description, copyright and licence, and
+  a comment naming the collection and the repository) instead of the
+  plotting library's name; the pixel data and every other chunk are
+  unchanged. `docs/assets/generate_header.py` writes the same set and drops
+  that name.
 - The metadata of `docs/assets/repo_header.png` is the house set (title,
   author, description, copyright and licence, and a comment naming the
   collection and the repository) instead of the tool and provenance text it
