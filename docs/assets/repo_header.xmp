@@ -26,11 +26,9 @@ SCPN-Z-PINCH-CORE — README illustration metadata
           <rdf:li>SCPN-Z-PINCH-CORE</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>fusion device</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:aded65fd01818cf7ab391e3033facb057ecee4757c27ebfa4abea3d84aee2fa3</dc:identifier>
-      <dc:source>Original illustration urn:sha256:9388adf805eed6addd1b3533d16d136a1c4b02106914fbd3248317aef8d7c4c2. Official color emblem urn:sha256:3c0c4830645783355c9da10bc2bf874ce595df002a0f466f48c0559449c1a4f4.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>

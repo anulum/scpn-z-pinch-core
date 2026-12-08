@@ -14,6 +14,10 @@ SCPN Z-Pinch Core — CHANGELOG
 
 ### Changed
 
+- The XMP sidecar of the README artwork (`docs/assets/repo_header.xmp`)
+  drops one subject entry and the source digests of the private master
+  illustration and emblem; it keeps the title, the description, the
+  remaining subjects, the image digest, the type and the format.
 - The generated header figures (`docs/assets/repo_header_*.png`) carry the
   house metadata set (title, author, description, copyright and licence, and
   a comment naming the collection and the repository) instead of the
