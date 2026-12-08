@@ -10,7 +10,7 @@ SCPN Z-Pinch Core — README
 
 <div align="center">
   <img src="docs/assets/repo_header.png"
-       alt="SCPN Z-Pinch Core — The Current Is The Confinement">
+       alt="Axial current and circumferential field arcs identify a Z-pinch.">
 </div>
 
 # SCPN Z-Pinch Core
@@ -23,6 +23,7 @@ SCPN Z-Pinch Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20Z-Pinch%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for Z-pinch fusion systems within the
 SCPN Reactor Systems Research Group. This repository is the designated
@@ -125,6 +126,77 @@ validates any real machine. Electrode-geometry, driver-class, and fuel-cycle
 choices are configuration facets, not separate claims. No capability has reached any
 evidence-maturity state beyond `computational_prototype`.
 
+## Installation
+
+The package needs Python 3.12 or later. It is installed from this
+repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-z-pinch-core @ git+https://github.com/anulum/scpn-z-pinch-core.git@v0.1.0"
+```
+
+The kernel library comes with its `cad` extra, so the B-rep geometry and
+STEP export are part of every installation; they need the host's OpenGL
+utility library (`libglu1-mesa` on Debian and Ubuntu).
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first. The kernel library's `cad` closure is part of the
+hash-locked development set CI installs, so that set comes next with the
+kernel archive, and both packages are built without build isolation, so
+pip fetches nothing unhashed:
+
+```bash
+git clone --branch v0.1.0 https://github.com/anulum/scpn-z-pinch-core.git
+cd scpn-z-pinch-core
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --require-hashes -r requirements-dev.txt -r requirements-kernels.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Validate a synthetic sheared-flow Z-pinch configuration and evaluate the
+level-0 Bennett equilibrium of its deuterium column: the temperature at
+which the pinch's own field balances the plasma pressure for the declared
+current and line density, with equal ion and electron temperatures. The
+parameter set describes no real machine; the registry pin is the one this
+repository binds to.
+
+```python
+from scpn_z_pinch_core import configuration_from_record
+from scpn_z_pinch_core.physics import DEUTERON_MASS_KG, bennett_equilibrium
+
+record = {
+    "identifier": "sheared_flow_z_pinch",
+    "column": {"column_radius_m": 0.005, "column_length_m": 0.5},
+    "discharge": {"peak_current_ma": 0.1, "ion_line_density_per_m": 1.0e18},
+    "flow_shear_per_s": 1.0e6,
+    "registry": {
+        "version": "1.0.0",
+        "digest_sha256": "786d9542ce76c56dd7748fa948b17efed6c073525e527ce90e6d5e29a2d00090",
+    },
+}
+configuration = configuration_from_record(record)
+print(configuration.digest_sha256())
+equilibrium = bennett_equilibrium(
+    configuration.column, configuration.discharge, ion_mass_kg=DEUTERON_MASS_KG
+)
+print(f"Bennett temperature {equilibrium.temperature_ev:.0f} eV")
+```
+
+It prints the configuration digest and the Bennett temperature:
+
+```text
+4db271bd559d26648b025cac3c3d24d89acd9e5891eb6fac6c1e3ebbe889beca
+Bennett temperature 1560 eV
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The five-surface boundary and the position of this repository in the SCPN
@@ -169,8 +241,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 

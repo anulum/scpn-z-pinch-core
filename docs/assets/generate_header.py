@@ -6,23 +6,22 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN Z-Pinch Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the axial-current pinch column with its azimuthal
-field, the static-versus-sheared-flow class invariant, and the Bennett
-temperature window the configuration model checks. The right-hand text
-panel states only facts backed by the repository itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the static-versus-sheared-flow class invariant and
+the Bennett temperature window the configuration model checks. The
+right-hand text panel states only facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the pinch column between its electrodes with
-  the axial current, azimuthal field and inward force (used by
-  ``README.md``).
 - ``repo_header_shear_classes.png`` — the static class beside the
   flow-stabilised class with its velocity profile.
 - ``repo_header_bennett_window.png`` — the Bennett balance with the
   declared plasma window and flagged points.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -201,117 +200,6 @@ def column_glow(
         cmap=_glow_cmap(),
         alpha=0.85,
     )
-
-
-def generate_pinch_column() -> None:
-    """Generate ``repo_header.png``: the axial-current pinch column."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-3.2, 3.2)
-
-    for electrode_y, label in ((2.75, "anode"), (-2.75, "cathode")):
-        ax.add_patch(
-            plt.Rectangle(
-                (3.4, electrode_y - 0.14),
-                3.2,
-                0.28,
-                fill=False,
-                ec=STEEL,
-                lw=2.0,
-                alpha=0.9,
-            )
-        )
-        ax.text(
-            6.85,
-            electrode_y - 0.08,
-            label,
-            color="#667799",
-            fontsize=8,
-            fontfamily="monospace",
-            alpha=0.9,
-        )
-
-    column_glow(ax, 5.0, 0.5, -2.6, 2.6, taper=0.15)
-
-    for arrow_y in (-1.7, -0.4, 0.9):
-        ax.annotate(
-            "",
-            xy=(5.0, arrow_y + 0.85),
-            xytext=(5.0, arrow_y),
-            arrowprops={"arrowstyle": "->", "color": "white", "lw": 1.4, "alpha": 0.7},
-        )
-    ax.text(
-        5.22,
-        1.9,
-        "I (axial)",
-        color="white",
-        fontsize=8.5,
-        fontfamily="monospace",
-        alpha=0.85,
-    )
-
-    theta = np.linspace(0.0, 2.0 * np.pi, 200)
-    for ring_y in (-1.9, -0.95, 0.0, 0.95, 1.9):
-        ax.plot(
-            5.0 + 1.05 * np.cos(theta),
-            ring_y + 0.22 * np.sin(theta),
-            color=CYAN,
-            lw=1.3,
-            alpha=0.75,
-        )
-        ax.annotate(
-            "",
-            xy=(5.0 + 1.05, ring_y + 0.02),
-            xytext=(5.0 + 1.05, ring_y - 0.02),
-            arrowprops={"arrowstyle": "->", "color": CYAN, "lw": 1.0, "alpha": 0.8},
-        )
-    ax.text(
-        6.25,
-        0.55,
-        "B_θ",
-        color=CYAN,
-        fontsize=9,
-        fontfamily="monospace",
-        alpha=0.95,
-    )
-
-    for start_x, sign in ((3.6, +1), (6.4, -1)):
-        for force_y in (-1.2, 0.5):
-            ax.annotate(
-                "",
-                xy=(5.0 - sign * 0.75, force_y),
-                xytext=(start_x, force_y),
-                arrowprops={
-                    "arrowstyle": "->",
-                    "color": MAGENTA,
-                    "lw": 1.3,
-                    "alpha": 0.8,
-                },
-            )
-    ax.text(
-        3.35,
-        -0.05,
-        r"$J \times B$",
-        color=MAGENTA,
-        fontsize=9,
-        fontfamily="monospace",
-        ha="right",
-        alpha=0.95,
-    )
-
-    ax.text(
-        5.0,
-        -3.0,
-        "the current is the confinement · axial discharge, azimuthal field",
-        color="#445566",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "The Current Is The Confinement")
-    _save(fig, plt, "repo_header.png")
 
 
 def generate_shear_classes() -> None:
@@ -510,6 +398,5 @@ def generate_bennett_window() -> None:
 
 
 if __name__ == "__main__":
-    generate_pinch_column()
     generate_shear_classes()
     generate_bennett_window()

@@ -80,6 +80,20 @@ SURFACES: tuple[Surface, ...] = (
     ),
     Surface("header-images", ("docs/assets/*.png",), ("reuse", "large-files")),
     Surface(
+        "header-image-metadata",
+        ("docs/assets/repo_header.xmp",),
+        ("reuse",),
+    ),
+    Surface(
+        "brand-marks",
+        (
+            "docs/assets/fortis_studio_logo.jpg",
+            "docs/assets/brand/*.svg",
+            "docs/assets/brand/*.png",
+        ),
+        ("reuse", "large-files"),
+    ),
+    Surface(
         "documentation",
         ("*.md", "docs/*.md", "docs/adr/*.md", "papers/**/*.md"),
         ("docs-links", "typos", "reuse"),

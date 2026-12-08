@@ -14,8 +14,8 @@ SCPN Z-Pinch Core — SECURITY
 
 | State | Supported |
 |---|---|
-| `main` at its current tip | yes — the only supported state |
-| Any released version | none exists |
+| `main` at its current tip | yes |
+| 0.1.0, the latest release | yes |
 
 The evidence maturity is `computational_prototype` (see the README). The
 executable surface is the Python package `scpn_z_pinch_core` under `src/`

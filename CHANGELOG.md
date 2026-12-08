@@ -12,6 +12,8 @@ SCPN Z-Pinch Core — CHANGELOG
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-08
+
 ### Fixed
 
 - `build_device_cad` raises `CadUnavailableError` when the CAD back-end is
@@ -19,6 +21,10 @@ SCPN Z-Pinch Core — CHANGELOG
 
 ### Added
 
+- Installation and quick-start sections in the README; a test runs the
+  example, compares its output with the README text, checks that every
+  install command names the tag of the declared version and that the
+  hash-locked install builds without build isolation after the build lock.
 - `tools/check_commit_trailers.py --audit-range REV_RANGE` checks the
   messages of existing commits read-only with the commit-msg rules; exit `2`
   when the range cannot be read.
@@ -45,6 +51,19 @@ SCPN Z-Pinch Core — CHANGELOG
 
 ### Changed
 
+- The README opens with the group's illustrated header image, described by
+  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
+  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
+  logos. The owner's brand marks are in `docs/assets/brand/` under
+  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
+  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
+  writes `repo_header.png`.
+- The development and audit tools move to cyclonedx-bom 9.0.2, reuse 6.3.0,
+  ruff 0.17.6, mypy 2.4.1, pytest 9.2.0, coverage 7.18.0, hypothesis
+  6.170.29, PyYAML 6.0.4, types-PyYAML 6.0.12.20261206 and maturin 1.16.0,
+  with every lock regenerated; the code-scanning, Scorecard and Go set-up
+  actions and the reuse and typos hooks move to their newest releases, and
+  the Scorecard workflow publishes its result.
 - The Pease-Braginskii coefficients name what the 2019 NRL Plasma Formulary
   prints: `1.03e-2 Z ln Lambda T^-3/2` ohm centimetre is the transverse
   Spitzer resistivity (page 29), the right one for an axial current across
