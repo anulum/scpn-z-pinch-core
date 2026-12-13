@@ -35,6 +35,12 @@ SCPN Z-Pinch Core — CHANGELOG
 
 ### Added
 
+- `SECURITY-INSIGHTS.yml`, an OpenSSF Security Insights 2.2.0 document of the
+  reporting route, the owner, the licence, the linked policies, the security
+  tools the workflows run and the release distribution points, and
+  `MAINTAINERS.md` with the bus factor (one).
+  `tests/test_security_insights.py` binds every fact the document states to
+  the repository, and the surface table enrols the new file.
 - The Zenodo archive of release 0.1.0 in the README and the citation file:
   a DOI badge for the concept DOI `10.5281/zenodo.24960227`, a citation paragraph naming
   the concept and version DOIs, and both DOIs in `CITATION.cff` (`doi` holds

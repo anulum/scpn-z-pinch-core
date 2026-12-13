@@ -144,6 +144,11 @@ SURFACES: tuple[Surface, ...] = (
         ("reuse", "repository-contract"),
     ),
     Surface("citation", ("CITATION.cff", ".zenodo.json"), ("repository-contract",)),
+    Surface(
+        "security-insights",
+        ("SECURITY-INSIGHTS.yml",),
+        ("security-insights-contract", "check-yaml", "yamllint", "reuse"),
+    ),
 )
 
 UNTYPED_PYTHON_EXCEPTIONS = {
