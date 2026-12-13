@@ -21,7 +21,7 @@ creates a federation, a claim, or an engineering statement.
 ## Records
 
 | Record | Schema | Identity |
-|---|---|---|
+| --- | --- | --- |
 | Device configuration | package `DeviceConfiguration` record | `configuration_digest_sha256` |
 | Device geometry | package `DeviceGeometry` record (eight SI fields) | `geometry_digest_sha256` |
 | Device model | `scpn.z-pinch-3d-model.v1` version `1.0.0` | `model_sha256` = SHA-256 of the canonical model record |
@@ -47,7 +47,7 @@ NaN and infinity are never emitted.
 ## Bodies (fixed order, fixed names)
 
 | Node name | Role | Material token | Analytic body |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `inner_electrode` | `electrode` | `electrode_conductor` | solid cylinder, `z in [0, L_acc]` |
 | `outer_electrode` | `electrode` | `electrode_conductor` | annular tube, `z in [0, L_acc + L_asm]` |
 | `chamber_wall` | `vacuum_boundary` | `chamber_wall` | annular tube, `z in [0, L_acc + L_asm]` |

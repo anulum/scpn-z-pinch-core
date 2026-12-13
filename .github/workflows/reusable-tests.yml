@@ -21,6 +21,10 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Harden the runner (audit egress)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -42,6 +46,10 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Harden the runner (audit egress)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -62,15 +70,18 @@ jobs:
           python -m pip install --require-hashes -r requirements-dev.txt -r requirements-kernels.txt
           python -m pip install --no-deps -e .
           python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist ./rust
-          python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist "scpn-reactor-kernels-native @ git+https://github.com/anulum/scpn-reactor-kernels.git@98e6de5139f8856f5d50b4ac86f531b7dc38c1dc#subdirectory=rust"
+          python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist \
+            "scpn-reactor-kernels-native @ git+https://github.com/anulum/scpn-reactor-kernels.git@98e6de5139f8856f5d50b4ac86f531b7dc38c1dc#subdirectory=rust"
           python -m pip install --no-deps dist/*.whl
           pytest -q tests/test_physics_native_parity.py tests/test_geometry_native_parity.py
       - name: Benchmark smoke (both backends must be measured)
         run: |
           python benchmarks/level0_physics.py --points 2000 --warmup 1 --repeats 3 --label ci-smoke --output "$RUNNER_TEMP"
-          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/level0_physics.ci-smoke.json')); assert all(r['status']=='measured' for r in d['results']), d['results']"
+          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/level0_physics.ci-smoke.json')); \
+          assert all(r['status']=='measured' for r in d['results']), d['results']"
           python benchmarks/device_model_3d.py --segments 64 --warmup 1 --repeats 3 --label ci-smoke --output "$RUNNER_TEMP"
-          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/device_model_3d.ci-smoke.json')); assert all(r['status']=='measured' for r in d['results']), d['results']"
+          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/device_model_3d.ci-smoke.json')); \
+          assert all(r['status']=='measured' for r in d['results']), d['results']"
   cad:
     name: CAD model evidence and benchmark smoke
     runs-on: ubuntu-latest
@@ -78,6 +89,10 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Harden the runner (audit egress)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -95,4 +110,5 @@ jobs:
       - name: CAD benchmark smoke (every operation must be measured)
         run: |
           python benchmarks/device_model_cad.py --warmup 1 --repeats 2 --label ci-smoke --output "$RUNNER_TEMP"
-          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/device_model_cad.ci-smoke.json')); assert all(r['status']=='measured' for r in d['results']), d['results']"
+          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/device_model_cad.ci-smoke.json')); \
+          assert all(r['status']=='measured' for r in d['results']), d['results']"

@@ -145,6 +145,11 @@ SURFACES: tuple[Surface, ...] = (
     ),
     Surface("citation", ("CITATION.cff", ".zenodo.json"), ("repository-contract",)),
     Surface(
+        "lint-and-scan-config",
+        (".semgrep.yml", ".yamllint.yaml", ".markdownlint-cli2.yaml", "taplo.toml"),
+        ("ci-hardening", "yamllint", "markdownlint", "taplo", "reuse"),
+    ),
+    Surface(
         "security-insights",
         ("SECURITY-INSIGHTS.yml",),
         ("security-insights-contract", "check-yaml", "yamllint", "reuse"),

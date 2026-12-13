@@ -12,7 +12,7 @@ SCPN Z-Pinch Core — CONTRIBUTING
 
 The repository is public and its gates run in CI on every push.
 Contributions are coordinated directly with the owner
-(protoscience@anulum.li).
+(<protoscience@anulum.li>).
 
 ## Ground rules
 

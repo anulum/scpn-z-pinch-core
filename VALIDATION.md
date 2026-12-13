@@ -21,7 +21,7 @@ hosted CI retains exhaustive validation. `make test` uses the same source
 and tool coverage scope as CI, and `make typecheck` retains benchmarks.
 
 | Gate | Command | Scope |
-|---|---|---|
+| --- | --- | --- |
 | Lint | `ruff check .` | all maintained Python, including `src/`, `tools/`, `tests/` and `benchmarks/` |
 | Format | `ruff format --check .` | same scope |
 | Typing | `mypy --strict src tools tests benchmarks conftest.py` | zero errors, strict mode |
@@ -52,7 +52,7 @@ declared and owned exactly once in the versioned inventory
 verifies locally and in hosted CI.
 
 | Workflow | Purpose |
-|---|---|
+| --- | --- |
 | `ci.yml` | coordinator and stable required gate |
 | `reusable-static-policy.yml` | lint, format, typing, domain policy, workflow guard |
 | `reusable-tests.yml` | tests with complete statement and branch coverage; native crate gates, parity and benchmark smoke |

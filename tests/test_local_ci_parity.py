@@ -215,6 +215,10 @@ def test_named_test_files_are_covered_only_by_the_full_suite() -> None:
     assert uncovered(reference, {"ruff check ."}) == {"pytest -q tests/test_x.py"}
 
 
+COMMIT_MSG_HOOKS = frozenset({"commit-trailers", "conventional-pre-commit"})
+"""Hooks whose intended stage is commit-msg: the trailer guard and the form check."""
+
+
 def hook_stage_findings(config_text: str) -> list[str]:
     """Report hooks that would run at an unintended stage.
 
@@ -228,7 +232,7 @@ def hook_stage_findings(config_text: str) -> list[str]:
     list[str]
         Findings when hooks without their own stage list are not limited to
         pre-commit and pre-push, or when any hook other than the trailer
-        guard runs at commit-msg.
+        guard and the commit-message form check runs at commit-msg.
     """
     config: dict[str, Any] = yaml.safe_load(config_text)
     findings: list[str] = []
@@ -237,13 +241,13 @@ def hook_stage_findings(config_text: str) -> list[str]:
     for repo in config["repos"]:
         for hook in repo["hooks"]:
             stages = hook.get("stages", config.get("default_stages"))
-            if stages and "commit-msg" in stages and hook["id"] != "commit-trailers":
+            if stages and "commit-msg" in stages and hook["id"] not in COMMIT_MSG_HOOKS:
                 findings.append(f"{hook['id']}: runs at commit-msg")
     return findings
 
 
 def test_hooks_run_once_at_their_intended_stage() -> None:
-    """Only the trailer guard runs at commit-msg; the rest before commit/push."""
+    """Only the commit-message checks run at commit-msg; the rest before commit/push."""
     text = (REPO / ".pre-commit-config.yaml").read_text(encoding="utf-8")
     assert hook_stage_findings(text) == []
 

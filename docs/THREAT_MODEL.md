@@ -24,7 +24,7 @@ added.
 ## Assets
 
 | Asset | Why it matters |
-|---|---|
+| --- | --- |
 | `reactor-domain.json` | source of project identity; downstream projects bind to it |
 | `studio/portfolio-descriptor.json` | what the portfolio layer would ingest; must never overstate maturity |
 | `capability-inventory.json` | public truthfulness of the implemented capabilities and their maturity |
@@ -56,7 +56,7 @@ added.
 ## Misuse paths and mitigations
 
 | Misuse path | Mitigation |
-|---|---|
+| --- | --- |
 | Editing the descriptor or inventory to imply implemented capability | both files are generated; `--check` drift gates in pre-commit, preflight, and CI fail on any manual edit |
 | Adding a capability or claim without evidence | validator requires every capability to carry an allowed maturity and a committed evidence pointer, and keeps the claims inventory empty until a claims contract exists |
 | Malformed or ambiguous document fed to a public parser | strict UTF-8 JSON; NaN and infinity literals, duplicate members, non-canonical bytes and nesting deeper than the decoder can follow are rejected by all four parsers with the package error; every field is validated before an object exists; property and fuzz tests (`tests/test_parser_properties.py`) check that no other exception escapes |

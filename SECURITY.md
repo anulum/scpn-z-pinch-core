@@ -13,7 +13,7 @@ SCPN Z-Pinch Core — SECURITY
 ## Supported states
 
 | State | Supported |
-|---|---|
+| --- | --- |
 | `main` at its current tip | yes |
 | 0.1.0, the latest release | yes |
 
@@ -33,7 +33,7 @@ actuation path.
 
 Report privately through GitHub private vulnerability reporting
 (**Security → Report a vulnerability** on this repository) or by email to
-**protoscience@anulum.li**. Do not open public issues for vulnerabilities.
+**<protoscience@anulum.li>**. Do not open public issues for vulnerabilities.
 Include the affected file, a reproduction and the impact you see. You will
 receive an acknowledgement, and coordinated disclosure, including any
 GitHub security advisory, will be agreed before a public statement.

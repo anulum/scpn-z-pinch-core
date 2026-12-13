@@ -33,7 +33,7 @@ Parameters: 100000 points, 3 warm-up passes,
 20 timed passes.
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API, always available) | 5.911 | 6.881 | 7.016 | 6.001 | 169170 | measured |
 | `rust_native` (optional build: `rust/`, maturin) | 0.320 | 0.374 | 0.467 | 0.331 | 3120777 | measured |
 
@@ -61,7 +61,7 @@ validation, so the ratio compares a validated build against the raw kernel
 cost.
 
 | Backend | P50 µs/face | P95 µs/face | P99 µs/face | mean µs/face | throughput faces/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API, always available) | 5.069 | 5.720 | 6.069 | 5.071 | 197283 | measured |
 | `rust_native` (optional build of the pinned library: its `rust/`, maturin) | 0.197 | 0.249 | 0.249 | 0.189 | 5067089 | measured |
 
@@ -84,7 +84,7 @@ floor by design (the library's ADR 0006). 2 warm-up runs, 10 timed runs;
 time per operation.
 
 | Operation | P50 ms | P95 ms | mean ms | throughput operations/s | status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | `brep_build_and_manifest` (six bodies + assembly manifest) | 17.60 | 28.93 | 18.83 | 56.8 | measured |
 | `step_export_normalised` (normalised STEP bytes) | 5.15 | 10.30 | 5.70 | 194.2 | measured |
 | `facet_six_bodies` (closed meshes at the declared deflections) | 55.69 | 59.68 | 56.01 | 18.0 | measured |

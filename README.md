@@ -232,7 +232,7 @@ runs formatting, Clippy with warnings denied, rustdoc and crate tests.
 ## Security
 
 See [`SECURITY.md`](SECURITY.md) for the supported states and the private
-reporting route (protoscience@anulum.li).
+reporting route (<protoscience@anulum.li>).
 
 ## Licensing
 
